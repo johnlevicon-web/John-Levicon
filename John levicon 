@@ -1,4 +1,627 @@
-100
+!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>John Levicon | Web Designer & Digital Architect</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #090a0f;
+            --bg-card: rgba(255, 255, 255, 0.04);
+            --border-glass: rgba(255, 255, 255, 0.1);
+            --primary: #00f2fe;
+            --secondary: #4facfe;
+            --accent: #f093fb;
+            --text-main: #ffffff;
+            --text-muted: #a0aab5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Ambient Background Glows */
+        .glow-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(120px);
+            z-index: -1;
+            opacity: 0.45;
+            animation: float 10s infinite alternate ease-in-out;
+        }
+        .orb-1 { width: 400px; height: 400px; background: var(--secondary); top: -100px; left: -100px; }
+        .orb-2 { width: 350px; height: 350px; background: var(--accent); bottom: 10%; right: -100px; animation-delay: 3s; }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(40px, 60px) scale(1.1); }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.2rem 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(9, 10, 15, 0.75);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border-glass);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 400;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .btn-glow {
+            padding: 0.7rem 1.6rem;
+            border-radius: 50px;
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+            color: #000;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-glow:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 242, 254, 0.4);
+        }
+
+        /* Hero Section */
+        header {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 6rem 8% 4rem;
+        }
+
+        .badge {
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            font-size: 0.9rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        h1 {
+            font-size: clamp(2.8rem, 6vw, 5.2rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            max-width: 650px;
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn-outline {
+            padding: 0.7rem 1.6rem;
+            border-radius: 50px;
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--border-glass);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-outline:hover {
+            background: var(--bg-card);
+            border-color: var(--primary);
+        }
+
+        /* Sections General */
+        section {
+            padding: 6rem 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+        }
+
+        /* Services Grid */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .glass-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            padding: 2.5rem;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+        }
+
+        .icon-box {
+            width: 55px;
+            height: 55px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(0, 242, 254, 0.2), rgba(240, 147, 251, 0.2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .glass-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .glass-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Portfolio Showcase */
+        .project-card {
+            border-radius: 20px;
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            transition: transform 0.3s;
+        }
+
+        .project-card:hover {
+            transform: scale(1.02);
+        }
+
+        .project-banner {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .banner-1 { background: linear-gradient(135deg, #1e3c72, #2a5298); }
+        .banner-2 { background: linear-gradient(135deg, #654ea3, #eaafc8); }
+        .banner-3 { background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); }
+
+        .project-info {
+            padding: 1.8rem;
+        }
+
+        .tags {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .tag {
+            font-size: 0.75rem;
+            padding: 0.25rem 0.7rem;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.08);
+            color: var(--primary);
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 2rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: 24px;
+            padding: 3rem;
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .stat-item h3 {
+            font-size: 2.8rem;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-item p {
+            color: var(--text-muted);
+        }
+
+        /* Contact Section */
+        .contact-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: 24px;
+            padding: 3rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border-glass);
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--primary);
+        }
+
+        /* Comprehensive Footer */
+        footer {
+            background: #050608;
+            border-top: 1px solid var(--border-glass);
+            padding: 5rem 8% 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-col h4 {
+            font-size: 1.2rem;
+            margin-bottom: 1.2rem;
+            color: #fff;
+        }
+
+        .footer-col p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.7rem;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .socials {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-icon:hover {
+            background: var(--primary);
+            color: #000;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--border-glass);
+            padding-top: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            gap: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            section { padding: 4rem 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ambient Glows -->
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">JOHN LEVICON</div>
+        <ul class="nav-links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#portfolio">Work</a></li>
+            <li><a href="#about">Stats</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a href="#contact" class="btn-glow">Hire Me</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <header>
+        <div class="badge">✨ AVAILABLE FOR FREELANCE & CUSTOM BUILDS</div>
+        <h1>Crafting <span class="gradient-text">Dazzling Websites</span> That Grow Your Brand</h1>
+        <p>I’m John Levicon—a creative web developer and UI/UX designer turning ambitious ideas into fast, high-converting digital experiences.</p>
+        <div class="hero-btns">
+            <a href="#contact" class="btn-glow">Start Your Project</a>
+            <a href="#portfolio" class="btn-outline">Explore Portfolio</a>
+        </div>
+    </header>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="section-title">
+            <h2>What I Build</h2>
+            <p>Tailored digital solutions engineered for speed, aesthetics, and results.</p>
+        </div>
+        <div class="grid-3">
+            <div class="glass-card">
+                <div class="icon-box">🚀</div>
+                <h3>Custom Web Design</h3>
+                <p>Bespoke, responsive websites built from the ground up with modern animations and pixel-perfect precision.</p>
+            </div>
+            <div class="glass-card">
+                <div class="icon-box">🛒</div>
+                <h3>E-Commerce Stores</h3>
+                <p>High-converting online shops with seamless checkout flows, payment integrations, and inventory tools.</p>
+            </div>
+            <div class="glass-card">
+                <div class="icon-box">⚡</div>
+                <h3>Speed & SEO Optimization</h3>
+                <p>Lightning-fast load times and clean code architecture designed to rank higher on search engines.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section id="about">
+        <div class="stats-bar">
+            <div class="stat-item">
+                <h3>50+</h3>
+                <p>Websites Launched</p>
+            </div>
+            <div class="stat-item">
+                <h3>100%</h3>
+                <p>Client Satisfaction</p>
+            </div>
+            <div class="stat-item">
+                <h3>99/100</h3>
+                <p>Google Speed Score</p>
+            </div>
+            <div class="stat-item">
+                <h3>24/7</h3>
+                <p>Dedicated Support</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio">
+        <div class="section-title">
+            <h2>Featured Projects</h2>
+            <p>A glimpse into recent digital experiences crafted by John Levicon.</p>
+        </div>
+        <div class="grid-3">
+            <div class="project-card">
+                <div class="project-banner banner-1">NOVA FINTECH</div>
+                <div class="project-info">
+                    <div class="tags">
+                        <span class="tag">UI/UX</span>
+                        <span class="tag">Web App</span>
+                    </div>
+                    <h3>Nova Banking Platform</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Modern landing page and interactive dashboard for a next-gen digital finance startup.</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-banner banner-2">AURA STUDIO</div>
+                <div class="project-info">
+                    <div class="tags">
+                        <span class="tag">E-Commerce</span>
+                        <span class="tag">Branding</span>
+                    </div>
+                    <h3>Aura Lifestyle Store</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Minimalist luxury storefront featuring smooth micro-interactions and instant cart checkout.</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-banner banner-3">PULSE FITNESS</div>
+                <div class="project-info">
+                    <div class="tags">
+                        <span class="tag">Booking System</span>
+                        <span class="tag">SEO</span>
+                    </div>
+                    <h3>Pulse Athletic Club</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Dynamic membership portal with class scheduling and automated member onboarding.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="section-title">
+            <h2>Let’s Build Something Great</h2>
+            <p>Ready to elevate your online presence? Drop a message below.</p>
+        </div>
+        <div class="contact-container">
+            <form id="contactForm">
+                <div class="form-group">
+                    <input type="text" placeholder="Your Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="Your Email Address" required>
+                </div>
+                <div class="form-group">
+                    <textarea rows="4" placeholder="Tell me about your website project..." required></textarea>
+                </div>
+                <button type="submit" class="btn-glow" style="width: 100%; font-size: 1rem;">Send Message ✨</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Comprehensive Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo" style="margin-bottom: 1rem;">JOHN LEVICON</div>
+                <p>Designing and developing extraordinary websites for ambitious brands, startups, and creators worldwide.</p>
+                <div class="socials">
+                    <a href="#" class="social-icon" aria-label="GitHub">GH</a>
+                    <a href="#" class="social-icon" aria-label="LinkedIn">IN</a>
+                    <a href="#" class="social-icon" aria-label="X">X</a>
+                    <a href="#" class="social-icon" aria-label="Instagram">IG</a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#portfolio">Portfolio</a></li>
+                    <li><a href="#contact">Get a Quote</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Services</h4>
+                <ul class="footer-links">
+                    <li><a href="#services">Business Websites</a></li>
+                    <li><a href="#services">E-Commerce Development</a></li>
+                    <li><a href="#services">Landing Pages</a></li>
+                    <li><a href="#services">Website Redesigns</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Contact Info</h4>
+                <ul class="footer-links">
+                    <li>📧 hello@johnlevicon.com</li>
+                    <li>📱 +1 (555) 234-5678</li>
+                    <li>🌍 Available Worldwide (Remote)</li>
+                    <li>🟢 Status: Accepting New Clients</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 John Levicon Web Studio. All Rights Reserved.</p>
+            <div>
+                <a href="#" style="color: var(--text-muted); text-decoration: none; margin-right: 1.5rem;">Privacy Policy</a>
+                <a href="#" style="color: var(--text-muted); text-decoration: none;">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thanks for reaching out to John Levicon! Your me
 
 
 
